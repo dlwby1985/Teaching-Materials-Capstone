@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<!-- saved from url=(0061)file:///D:/My%20Files/Downloads/lit_review_interactive_1.html -->
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文献综述完整流程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./文献综述完整流程_files/css2" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal-light: #e1f5ee;
+    --teal-mid: #1d9e75;
+    --teal-dark: #085041;
+    --purple-light: #eeedfe;
+    --purple-mid: #7f77dd;
+    --purple-dark: #3c3489;
+    --coral-light: #faece7;
+    --coral-mid: #d85a30;
+    --coral-dark: #712b13;
+    --amber-light: #faeeda;
+    --amber-mid: #ba7517;
+    --amber-dark: #633806;
+    --gray-light: #f5f4ef;
+    --gray-mid: #888780;
+    --gray-dark: #2c2c2a;
+    --ink: #1a1a18;
+    --paper: #faf9f5;
+    --serif: 'Noto Serif SC', serif;
+    --sans: 'Noto Sans SC', sans-serif;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* ── Header ── */
+  .page-header {
+    background: var(--ink);
+    color: #f5f4ef;
+    padding: 36px 48px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header::after {
+    content: '';
+    position: absolute;
+    top: -40px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(29,158,117,0.12);
+    pointer-events: none;
+  }
+  .header-label {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal-mid);
+    margin-bottom: 10px;
+  }
+  .header-title {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+  .header-sub {
+    font-size: 13px;
+    color: rgba(245,244,239,0.6);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+  .header-hint {
+    margin-top: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: rgba(245,244,239,0.5);
+    border: 1px solid rgba(245,244,239,0.15);
+    border-radius: 20px;
+    padding: 5px 12px;
+  }
+  .hint-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--teal-mid);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+
+  /* ── Main layout ── */
+  .main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 32px 80px;
+  }
+
+  /* ── Section intro ── */
+  .intro-block {
+    background: var(--gray-light);
+    border-left: 3px solid var(--teal-mid);
+    padding: 18px 22px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 40px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #3a3a38;
+  }
+  .intro-block strong {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* ── Phase wrapper ── */
+  .phase-block {
+    margin-bottom: 32px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .phase-block:hover { border-color: rgba(0,0,0,0.06); }
+
+  .phase-header {
+    padding: 16px 22px 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .phase-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .phase-title-group {}
+  .phase-en {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    margin-bottom: 2px;
+  }
+  .phase-zh {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  /* Phase color themes */
+  .phase-1 { background: var(--teal-light); }
+  .phase-1 .phase-num { background: var(--teal-mid); color: #fff; }
+  .phase-1 .phase-zh { color: var(--teal-dark); }
+  .phase-1 .phase-en { color: var(--teal-dark); }
+
+  .phase-2 { background: var(--purple-light); }
+  .phase-2 .phase-num { background: var(--purple-mid); color: #fff; }
+  .phase-2 .phase-zh { color: var(--purple-dark); }
+  .phase-2 .phase-en { color: var(--purple-dark); }
+
+  .phase-3 { background: var(--coral-light); }
+  .phase-3 .phase-num { background: var(--coral-mid); color: #fff; }
+  .phase-3 .phase-zh { color: var(--coral-dark); }
+  .phase-3 .phase-en { color: var(--coral-dark); }
+
+  .phase-4 { background: var(--amber-light); }
+  .phase-4 .phase-num { background: var(--amber-mid); color: #fff; }
+  .phase-4 .phase-zh { color: var(--amber-dark); }
+  .phase-4 .phase-en { color: var(--amber-dark); }
+
+  /* ── Node grid ── */
+  .nodes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    padding: 4px 16px 16px;
+  }
+
+  /* ── Node card ── */
+  .node-card {
+    background: rgba(255,255,255,0.72);
+    border: 1px solid rgba(0,0,0,0.07);
+    border-radius: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s;
+    position: relative;
+    user-select: none;
+  }
+  .node-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    background: #fff;
+  }
+  .node-card:active { transform: translateY(0); }
+
+  .node-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.45;
+    margin-bottom: 5px;
+  }
+  .node-title {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 4px;
+    color: var(--ink);
+  }
+  .node-sub {
+    font-size: 11px;
+    color: var(--gray-mid);
+    line-height: 1.5;
+  }
+  .node-arrow {
+    position: absolute;
+    bottom: 10px; right: 12px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.04);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .node-card:hover .node-arrow { opacity: 1; }
+
+  /* node accent colors */
+  .phase-1 .node-card { border-left: 3px solid var(--teal-mid); }
+  .phase-2 .node-card { border-left: 3px solid var(--purple-mid); }
+  .phase-3 .node-card { border-left: 3px solid var(--coral-mid); }
+  .phase-4 .node-card { border-left: 3px solid var(--amber-mid); }
+
+  /* ── Phase note ── */
+  .phase-note {
+    margin: 0 16px 16px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.7;
+    background: rgba(255,255,255,0.5);
+    color: #4a4a48;
+    border: 1px dashed rgba(0,0,0,0.1);
+  }
+  .phase-note strong { font-weight: 700; color: var(--ink); }
+
+  /* ── Arrow connector ── */
+  .phase-connector {
+    display: flex;
+    justify-content: center;
+    padding: 4px 0;
+    color: var(--gray-mid);
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  /* ── Loop section ── */
+  .loop-section {
+    margin: 40px 0 36px;
+    padding: 28px 28px 24px;
+    background: var(--ink);
+    border-radius: 16px;
+    color: #f5f4ef;
+    position: relative;
+    overflow: hidden;
+  }
+  .loop-section::before {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(127,119,221,0.08);
+    pointer-events: none;
+  }
+  .loop-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--purple-mid);
+    margin-bottom: 8px;
+  }
+  .loop-title {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #f5f4ef;
+  }
+  .loop-desc {
+    font-size: 12px;
+    color: rgba(245,244,239,0.55);
+    line-height: 1.7;
+    margin-bottom: 22px;
+  }
+  .loop-diagram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+  .loop-node {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-family: var(--serif);
+    font-weight: 600;
+    color: #f5f4ef;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .loop-node:hover { background: rgba(255,255,255,0.13); }
+  .loop-node.accent { background: rgba(127,119,221,0.25); border-color: rgba(127,119,221,0.4); }
+  .loop-arrow {
+    font-size: 14px;
+    color: rgba(245,244,239,0.3);
+    padding: 0 6px;
+  }
+  .loop-note {
+    margin-top: 16px;
+    font-size: 11px;
+    color: rgba(245,244,239,0.35);
+    line-height: 1.7;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding-top: 14px;
+  }
+
+  /* ── Pitfalls section ── */
+  .pitfalls-section {
+    margin: 8px 0 40px;
+  }
+  .section-heading {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-heading::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(0,0,0,0.08);
+  }
+  .pitfalls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 10px;
+  }
+  .pitfall-card {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: box-shadow 0.15s, transform 0.15s;
+  }
+  .pitfall-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+    transform: translateY(-1px);
+  }
+  .pitfall-icon {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    background: #fdf2f0;
+    border: 1px solid #f5c4b3;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+  .pitfall-name {
+    font-size: 13px;
+    font-weight: 700;
+    font-family: var(--serif);
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .pitfall-brief {
+    font-size: 11px;
+    color: var(--gray-mid);
+    line-height: 1.5;
+  }
+
+  /* ── Saturation bar ── */
+  .saturation-bar {
+    background: var(--gray-light);
+    border: 1px solid rgba(0,0,0,0.07);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .sat-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: #f5f4ef;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .sat-text strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .sat-text span {
+    font-size: 12px;
+    color: var(--gray-mid);
+    line-height: 1.5;
+  }
+
+  /* ── Modal overlay ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(26,26,24,0.55);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .modal-box {
+    background: var(--paper);
+    border-radius: 16px;
+    max-width: 560px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    transform: translateY(12px) scale(0.98);
+    transition: transform 0.22s ease;
+  }
+  .modal-overlay.open .modal-box { transform: translateY(0) scale(1); }
+
+  .modal-top {
+    padding: 22px 24px 18px;
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+    position: relative;
+  }
+  .modal-phase-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .modal-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .modal-close {
+    position: absolute;
+    top: 18px; right: 20px;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.06);
+    border: none;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    color: var(--gray-mid);
+    transition: background 0.15s;
+  }
+  .modal-close:hover { background: rgba(0,0,0,0.12); }
+
+  .modal-body {
+    padding: 20px 24px;
+  }
+  .modal-section {
+    margin-bottom: 20px;
+  }
+  .modal-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    margin-bottom: 8px;
+  }
+  .modal-section-content {
+    font-size: 13px;
+    line-height: 1.85;
+    color: #3a3a38;
+  }
+  .modal-section-content p { margin-bottom: 8px; }
+  .modal-section-content p:last-child { margin-bottom: 0; }
+  .modal-section-content ul {
+    padding-left: 18px;
+    margin-top: 4px;
+  }
+  .modal-section-content li {
+    margin-bottom: 4px;
+    line-height: 1.7;
+  }
+  .modal-section-content strong { font-weight: 700; color: var(--ink); }
+
+  .example-box {
+    background: #fffbf3;
+    border: 1px solid #f5dfa0;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 8px;
+  }
+  .example-box .ex-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber-mid);
+    margin-bottom: 6px;
+  }
+  .example-box .ex-content {
+    font-size: 12px;
+    line-height: 1.75;
+    color: #5a4a1a;
+  }
+  .example-box .ex-placeholder {
+    font-size: 12px;
+    color: #c8a870;
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .modal-footer {
+    padding: 14px 24px 20px;
+    border-top: 1px solid rgba(0,0,0,0.06);
+    display: flex;
+    justify-content: flex-end;
+  }
+  .btn-close {
+    background: var(--ink);
+    color: #f5f4ef;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 20px;
+    font-size: 13px;
+    font-family: var(--sans);
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .btn-close:hover { opacity: 0.8; }
+
+  /* scrollbar */
+  .modal-box::-webkit-scrollbar { width: 4px; }
+  .modal-box::-webkit-scrollbar-track { background: transparent; }
+  .modal-box::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="page-header">
+  <div class="header-label">心理学研究方法</div>
+  <div class="header-title">文献综述：<br>从想法到论证的完整过程</div>
+  <div class="header-sub">以研究者真实工作流程为主线 · 面向研究生及学术研究者</div>
+  <div class="header-hint">
+    <span class="hint-dot"></span>
+    点击任意节点查看详细说明与案例
+  </div>
+</div>
+
+<!-- Main -->
+<div class="main">
+
+  <!-- Intro -->
+  <div class="intro-block">
+    文献综述不是"找资料汇总摘要"，而是一个<strong>思维形成的过程</strong>。你对一个领域的理解，在这个过程中逐渐建立、修正、深化，最终凝聚成一个有论点的学术论证。整个过程由一个核心循环驱动，贯穿始终：<strong>阅读 → 寻找 → 思考 → 调整研究问题</strong>。
+  </div>
+
+  <!-- ═══════════ PHASE 1 ═══════════ -->
+  <div class="phase-block">
+    <div class="phase-header phase-1">
+      <div class="phase-num" style="background:var(--teal-mid);color:#fff;">一</div>
+      <div class="phase-title-group">
+        <div class="phase-en">Phase 1</div>
+        <div class="phase-zh" style="color:var(--teal-dark);">锚点搜索——建立第一个坐标</div>
+      </div>
+    </div>
+    <div class="nodes-grid phase-1">
+      <div class="node-card" onclick="openModal(&#39;initial-search&#39;)">
+        <div class="node-tag">第一步</div>
+        <div class="node-title">初始搜索</div>
+        <div class="node-sub">用日常语言或已知词汇进行第一轮粗略检索，只看摘要</div>
+        <div class="node-arrow">↗</div>
+      </div>
+      <div class="node-card" onclick="openModal(&#39;anchor-paper&#39;)">
+        <div class="node-tag">第二步</div>
+        <div class="node-title">选定锚点文章</div>
+        <div class="node-sub">近期 · 高质量期刊 · 主题高度接近</div>
+        <div class="node-arrow">↗</div>
+      </div>
+      <div class="node-card" onclick="openModal(&#39;backward-forward&#39;)">
+        <div class="node-tag">第三步 + 补充</div>
+        <div class="node-title">双向引文追踪</div>
+        <div class="node-sub">向后追溯参考文献 + 向前查被引用文章</div>
+        <div class="node-arrow">↗</div>
+      </div>
+      <div class="node-card" onclick="openModal(&#39;phase1-output&#39;)">
+        <div class="node-tag">阶段产出</div>
+        <div class="node-title">Phase 1 产出</div>
+        <div class="node-sub">初步文献清单 · 关键词候选 · 近期高引用文章</div>
+        <div class="node-arrow">↗</div>
+      </div>
+    </div>
+    <div class="phase-note" style="border-color:rgba(29,158,117,0.2);">
+      <strong>注意：</strong>若找不到同时满足三个条件的文章，主题接近是最不能牺牲的。领域经典书籍在任何阶段都值得纳入，尤其在找不到合适期刊文章时。
+    </div>
+  </div>
+
+  <div class="phase-connector">↓</div>
+
+  <!-- ═══════════ PHASE 2 ═══════════ -->
+  <div class="phase-block">
+    <div class="phase-header phase-2">
+      <div class="phase-num" style="background:var(--purple-mid);color:#fff;">二</div>
+      <div class="phase-title-group">
+        <div class="phase-en">Phase 2</div>
+        <div class="phase-zh" style="color:var(--purple-dark);">扩展搜索与精读——建立知识基础</div>
+      </div>
+    </div>
+    <div class="nodes-grid phase-2">
+      <div class="node-card" onclick="openModal(&#39;keyword-expansion&#39;)">
+        <div class="node-tag">核心操作</div>
+        <div class="node-title">关键词扩展</div>
+        <div class="node-sub">同义词 · 跨学科称谓 · 结构化概念组</div>
+        <div class="node-arrow">↗</div>
+      </div>
+      <div class="node-card" onclick="openModal(&#39;deep-reading&#39;)">
+        <div class="node-tag">核心操作</div>
+        <div class="node-title">精读策略</div>
+        <div class="node-sub">综述文章 · 核心学者 · 方法论扫描</div>
+        <div class="node-arrow">↗</div>
+      </div>
+      <div class="node-card" onclick="openModal(&#39;note-taking&#39;)">
+        <div class="node-tag">关键习惯</div>
+        <div class="node-title">精读笔记规则</div>
+        <div class="node-sub">提取改变你想法的句子，立即记录来源</div>
+        <div class="node-arrow">↗</div>
+      </div>
+      <div class="node-card" onclick="openModal(&#39;question-drift&#39;)">
+        <div class="node-tag">持续监控</div>
+        <div class="node-title">研究问题漂移</div>
+        <div class="node-sub">问题随阅读演化是正常的，需有意识记录</div>
+        <div class="node-arrow">↗</div>
+      </div>
+    </div>
+    <div class="phase-note" style="border-color:rgba(127,119,221,0.2);">
+      <strong>精读规则：</strong>每次精读一篇高质量、高相关度的文章，遇到能改变或深化你研究想法的句子，立即摘录并记录完整来源（作者、年份、页码）。随着阅读量增加，极容易遗忘"这个想法来自哪里"。
+    </div>
+  </div>
+
+  <div class="phase-connector">↓</div>
+
+  <!-- ═══════════ PHASE 3 ═══════════ -->
+  <div class="phase-block">
+    <div class="phase-header phase-3">
+      <div class="phase-num" style="background:var(--coral-mid);color:#fff;">三</div>
+      <div class="phase-title-group">
+        <div class="phase-en">Phase 3</div>
+        <div class="phase-zh" style="color:var(--coral-dark);">反刍与系统化——形成领域认识</div>
+      </div>
+    </div>
+    <div class="nodes-grid phase-3">
+      <div class="node-card" onclick="openModal(&#39;historical&#39;)">
+        <div class="node-tag">整体梳理</div>
+        <div class="node-title">历史性梳理</div>
+        <div class="node-sub">起源 · 范式演变 · 当前阶段 · 学科边界</div>
+        <div class="node-arrow">↗</div>
+      </div>
+      <div class="node-card" onclick="openModal(&#39;field-mapping&#39;)">
+        <div class="node-tag">整体梳理</div>
+        <div class="node-title">领域地图</div>
+        <div class="node-sub">主要理论 · 核心学者 · 研究流派 · 方法共识</div>
+        <div class="node-arrow">↗</div>
+      </div>
+      <div class="node-card" onclick="openModal(&#39;synthesis-matrix&#39;)">
+        <div class="node-tag">工具补充</div>
+        <div class="node-title">文献综合矩阵</div>
+        <div class="node-sub">横向比较视角，发现跨文献的结构性模式</div>
+        <div class="node-arrow">↗</div>
+      </div>
+      <div class="node-card" onclick="openModal(&#39;phase3-output&#39;)">
+        <div class="node-tag">阶段产出</div>
+        <div class="node-title">Phase 3 产出</div>
+        <div class="node-sub">系统性认识 · 概念地图 · 研究空白候选</div>
+        <div class="node-arrow">↗</div>
+      </div>
+    </div>
+    <div class="phase-note" style="border-color:rgba(216,90,48,0.2);">
+      <strong>阅读模式转变：</strong>进入 Phase 3 后，由精读为主转向选择性略读。只有与你当前研究问题高度相关的文章才值得精读。对已经熟悉的内容，大致扫一眼便可判断。
+    </div>
+  </div>
+
+  <div class="phase-connector">↓</div>
+
+  <!-- ═══════════ PHASE 4 ═══════════ -->
+  <div class="phase-block">
+    <div class="phase-header phase-4">
+      <div class="phase-num" style="background:var(--amber-mid);color:#fff;">四</div>
+      <div class="phase-title-group">
+        <div class="phase-en">Phase 4</div>
+        <div class="phase-zh" style="color:var(--amber-dark);">写作——将散乱变成论证</div>
+      </div>
+    </div>
+    <div class="nodes-grid phase-4">
+      <div class="node-card" onclick="openModal(&#39;frame-choice&#39;)">
+        <div class="node-tag">最难的一步</div>
+        <div class="node-title">选定写作框架</div>
+        <div class="node-sub">主题式 / 历史式 / 方法论式 / 理论式</div>
+        <div class="node-arrow">↗</div>
+      </div>
+      <div class="node-card" onclick="openModal(&#39;synthesis-writing&#39;)">
+        <div class="node-tag">写作核心</div>
+        <div class="node-title">综合，不是总结</div>
+        <div class="node-sub">聚焦研究之间的关系，而非逐篇描述</div>
+        <div class="node-arrow">↗</div>
+      </div>
+      <div class="node-card" onclick="openModal(&#39;put-down-source&#39;)">
+        <div class="node-tag">写作原则</div>
+        <div class="node-title">放下原文来写</div>
+        <div class="node-sub">无法用自己的话说清楚，说明理解还不够深</div>
+        <div class="node-arrow">↗</div>
+      </div>
+      <div class="node-card" onclick="openModal(&#39;research-gap&#39;)">
+        <div class="node-tag">最终指向</div>
+        <div class="node-title">指出研究空白</div>
+        <div class="node-sub">由综合性工作自然浮现，而非主观声称</div>
+        <div class="node-arrow">↗</div>
+      </div>
+    </div>
+    <div class="phase-note" style="border-color:rgba(186,117,23,0.2);">
+      <strong>Phase 4 的矛盾：</strong>读得越多，越难汇总；理解越深，越觉得难以归拢。这是正常现象。框架的作用就是为这种复杂性提供一个容器。
+    </div>
+  </div>
+
+  <!-- Saturation -->
+  <div class="saturation-bar" style="margin-top:16px;">
+    <div class="sat-icon">■</div>
+    <div class="sat-text">
+      <strong>饱和信号——何时可以停止搜索</strong>
+      <span>当阅读新文献已经不能改变你对研究问题的理解、对领域的认识也不再有实质更新时，可以停止。这就是饱和（saturation）。停止的依据是认知状态，不是时间或文献数量。</span>
+    </div>
+  </div>
+
+  <!-- Loop section -->
+  <div class="loop-section" style="margin-top:40px;">
+    <div class="loop-label">贯穿全程的核心机制</div>
+    <div class="loop-title">阅读—寻找—思考—调整，循环不止</div>
+    <div class="loop-desc">这个循环在四个阶段中从未停止。区别只在于阅读模式：Phase 1–2 以精读为主，每篇文章都可能实质性地改变你的认知；Phase 3–4 转向选择性略读，新文献的主要功能是补充和验证。</div>
+    <div class="loop-diagram">
+      <div class="loop-node" onclick="openModal(&#39;loop-read&#39;)">阅读</div>
+      <div class="loop-arrow">→</div>
+      <div class="loop-node" onclick="openModal(&#39;loop-find&#39;)">寻找新文献</div>
+      <div class="loop-arrow">→</div>
+      <div class="loop-node" onclick="openModal(&#39;loop-think&#39;)">思考</div>
+      <div class="loop-arrow">→</div>
+      <div class="loop-node accent" onclick="openModal(&#39;loop-adjust&#39;)">调整研究问题</div>
+      <div class="loop-arrow">→</div>
+      <div class="loop-node" style="opacity:0.5;font-size:12px;">↻ 再次阅读</div>
+    </div>
+    <div class="loop-note">
+      研究问题在整个循环中会不断演化——这不是迷失方向，而是这个过程本来的样子。直到新的阅读不再带来实质更新，循环才告结束。
+    </div>
+  </div>
+
+  <!-- Pitfalls -->
+  <div class="pitfalls-section">
+    <div class="section-heading">常见陷阱</div>
+    <div class="pitfalls-grid">
+      <div class="pitfall-card" onclick="openModal(&#39;pitfall-summary&#39;)">
+        <div class="pitfall-icon">!</div>
+        <div class="pitfall-name">逐篇总结</div>
+        <div class="pitfall-brief">将文献综述写成摘要汇编，缺少论点和联系</div>
+      </div>
+      <div class="pitfall-card" onclick="openModal(&#39;pitfall-classic&#39;)">
+        <div class="pitfall-icon">!</div>
+        <div class="pitfall-name">遗漏经典文献</div>
+        <div class="pitfall-brief">只引近年文章，忽视领域奠基性研究</div>
+      </div>
+      <div class="pitfall-card" onclick="openModal(&#39;pitfall-recent&#39;)">
+        <div class="pitfall-icon">!</div>
+        <div class="pitfall-name">遗漏近期进展</div>
+        <div class="pitfall-brief">只引经典，不关注最新发展和争议</div>
+      </div>
+      <div class="pitfall-card" onclick="openModal(&#39;pitfall-source&#39;)">
+        <div class="pitfall-icon">!</div>
+        <div class="pitfall-name">来源记录缺失</div>
+        <div class="pitfall-brief">事后无法追溯某个想法的文献出处</div>
+      </div>
+      <div class="pitfall-card" onclick="openModal(&#39;pitfall-frame&#39;)">
+        <div class="pitfall-icon">!</div>
+        <div class="pitfall-name">框架缺失</div>
+        <div class="pitfall-brief">进入写作前没有确定组织逻辑，写成流水账</div>
+      </div>
+      <div class="pitfall-card" onclick="openModal(&#39;pitfall-language&#39;)">
+        <div class="pitfall-icon">!</div>
+        <div class="pitfall-name">依赖原文语言</div>
+        <div class="pitfall-brief">写作时贴近原文措辞，理解流于表面</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- ════════════════ MODAL ════════════════ -->
+<div class="modal-overlay" id="modal" onclick="handleOverlayClick(event)">
+  <div class="modal-box">
+    <div class="modal-top">
+      <div class="modal-phase-tag" id="modal-tag"></div>
+      <div class="modal-title" id="modal-title"></div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer">
+      <button class="btn-close" onclick="closeModal()">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = {
+  'initial-search': {
+    tag: 'Phase 1 · 第一步',
+    tagColor: 'var(--teal-mid)',
+    title: '初始搜索',
+    what: '用你目前掌握的语言——无论是日常表达还是已知的专业词汇——对研究主题进行第一轮粗略检索。这一步的目标不是找到所有文献，而是找到方向。',
+    how: '<ul><li>在 APA PsycINFO 中输入你能想到的词汇</li><li>此阶段<strong>只看摘要</strong>，不需要下载全文</li><li>标注看起来主题接近、质量有保障的文章</li><li>数据库不限于 PsycINFO，可同时参考 Web of Science、Google Scholar</li></ul>',
+    why: '你在这个阶段的词汇不可能是完整的，也不需要是完整的。初始搜索的目的是找到一个起点，而不是建立完整的文献库。专业词汇的扩展将在 Phase 2 系统完成。',
+    example: '例：研究"学生为什么拖延"，第一轮可能搜索"procrastination"、"academic delay"、"self-regulation failure"——这些词有些准确，有些不够精确，但足以找到最初的几篇候选文章。'
+  },
+  'anchor-paper': {
+    tag: 'Phase 1 · 第二步',
+    tagColor: 'var(--teal-mid)',
+    title: '选定锚点文章',
+    what: '从初始搜索的结果中，选出一篇作为整个流程的"锚点"。这篇文章的作用是：提供该领域的真实术语体系，以及一份经过同行评审筛选的参考文献网络。',
+    how: '<ul><li><strong>主题接近</strong>：这是最重要的条件，不可妥协</li><li><strong>近期发表</strong>：越新越能引用已有成果，通常优先选近3–5年</li><li><strong>高质量期刊</strong>：参考文献更为全面可靠</li><li>三个条件不能同时满足时，牺牲期刊质量，保住主题和时效性</li><li>书籍也可以作为锚点，尤其在找不到合适期刊文章时</li></ul>',
+    why: '好的锚点文章本身不需要完全阅读，它的价值在于：（1）告诉你这个领域用什么词；（2）它的参考文献列表是经过作者筛选的文献网络，省去你从零开始的时间。',
+    example: '例：研究"自由意志信念与道德判断的关系"，找到一篇2022年发表在 Personality and Social Psychology Review 上的综述——即使它的侧重点与你的研究只有部分重叠，其参考文献和关键词字段已经为你提供了大量有价值的线索。'
+  },
+  'backward-forward': {
+    tag: 'Phase 1 · 第三步 + 补充',
+    tagColor: 'var(--teal-mid)',
+    title: '双向引文追踪',
+    what: '利用锚点文章建立文献网络，向两个方向同时展开：向后找它引用的文献，向前找引用它的文献。',
+    how: '<ul><li><strong>向后追溯（Backward snowballing）</strong>：翻阅锚点文章的参考文献列表，找出引用频次高、期刊质量好、发表时间较近的文献，作为下一轮阅读候选</li><li><strong>向前追踪（Forward snowballing）</strong>：在 Google Scholar、Scopus 或 Web of Science 中点击"被引用"，查看哪些更新的文章引用了你的锚点。这是补充步骤，但非常有效</li></ul>',
+    why: '向后追溯能找到经典和奠基性文献；向前追踪能找到你的锚点发表之后的新进展。两个方向合起来，才能建立一个时间上完整的文献网络。',
+    example: '例：锚点文章发表于2021年，向后可找到该领域2010年代的重要综述，向前可找到2022–2024年引用它并进一步推进研究的最新文章。'
+  },
+  'phase1-output': {
+    tag: 'Phase 1 · 阶段产出',
+    tagColor: 'var(--teal-mid)',
+    title: 'Phase 1 结束时你手上有什么',
+    what: '完成 Phase 1 后，你应当拥有以下几项具体产出：',
+    how: '<ul><li>一份初步参考文献清单（来自锚点文章及双向追踪）</li><li>一组候选关键词（来自锚点文章的摘要、关键词字段、引言术语）</li><li>前向引用中发现的近期高引用文章列表</li><li>对该领域轮廓的初步印象</li></ul>',
+    why: 'Phase 1 的产出不需要完整，它只是起点。你现在有足够的材料进入 Phase 2 进行系统性扩展。',
+    example: '此时的文献清单可能只有10–20篇，关键词可能还不够准确，但这已经足够开始 Phase 2 的工作。'
+  },
+  'keyword-expansion': {
+    tag: 'Phase 2 · 核心操作',
+    tagColor: 'var(--purple-mid)',
+    title: '结构化关键词扩展',
+    what: '系统地将研究问题拆解为若干概念组，对每个概念列出所有同义词、变体和跨学科称谓，构建一套可复用的检索逻辑。',
+    how: '<ul><li>将研究问题分解为2–4个核心概念</li><li>对每个概念列出：同义词、简写/全称、跨学科说法、历史术语</li><li>用 AND 连接不同概念，用 OR 连接同一概念的变体</li><li>将检索式记录下来，可在不同数据库中复用</li></ul>',
+    why: '你在 Phase 1 掌握的词汇往往不完整。心理学领域的同一个概念，在认知心理学、社会心理学、临床心理学、神经科学中可能有完全不同的称谓。不做系统扩展，就会遗漏大量相关文献。',
+    example: '研究"自由意志"时，相关词汇包括：free will、volition、agency、voluntary action、volitional behavior、self-determination、intentional action。建议检索式：(free will OR volition OR agency OR voluntary action) AND (belief OR lay theory OR implicit theory)'
+  },
+  'deep-reading': {
+    tag: 'Phase 2 · 核心操作',
+    tagColor: 'var(--purple-mid)',
+    title: '精读策略：读什么，怎么读',
+    what: '精读是有选择性的深度阅读，不是对所有找到的文献平均用力。优先对高质量、高相关度的文献投入精读时间。',
+    how: '<p>优先精读以下类型：</p><ul><li><strong>高质量综述（Review article）和元分析（Meta-analysis）</strong>：最先读，建立领域地图</li><li><strong>核心学者的代表作</strong>：了解该研究者的主要论点和演进</li><li><strong>领域内频繁被引用的经典</strong>：奠基性的理论框架</li><li><strong>方法论相关文献</strong>：若你的综述涉及方法论判断</li></ul><p>精读顺序：标题和摘要 → 引言（理论背景和研究问题）→ 讨论（作者对结论的解释）→ 方法/结果（按需精读）→ 参考文献（用于继续追踪）</p>',
+    why: '不是所有文献都值得同等投入。综述文章给你地图，经典文献给你框架，实证文章给你具体数据。读对了类型，才能用最少时间获取最多信息。',
+    example: '在进入大量实证研究之前，先找到该领域近5年内发表在 Psychological Bulletin 或 Annual Review of Psychology 的综述文章，读完之后再展开阅读，效率会大幅提升。'
+  },
+  'note-taking': {
+    tag: 'Phase 2 · 关键习惯',
+    tagColor: 'var(--purple-mid)',
+    title: '精读笔记的核心规则',
+    what: '在精读过程中，有一条必须养成的习惯：每次遇到能够改变或深化你研究想法的句子，立即摘录，立即记录完整来源。',
+    how: '<ul><li>摘录时记录：作者姓名、发表年份、页码（或DOI）</li><li>同时记录一句话说明：<strong>这句话为什么改变了你的想法</strong></li><li>不要只保存文章，要保存"你对这篇文章的反应"</li><li>工具不限：Zotero、Obsidian、Word、纸质笔记本——重要的是一致性</li></ul>',
+    why: '随着阅读量增加，极容易遗忘"这个想法是从哪篇文章来的"。一旦在写作阶段找不到来源，要么放弃这个想法，要么花大量时间重新检索。精确的来源记录是后期写作的基础。',
+    example: '不好的笔记：「这篇文章讨论了自由意志信念对行为的影响。」好的笔记：「Vohs & Schooler (2008, p.49) 发现降低自由意志信念会增加作弊行为——这让我意识到我需要区分"信念强度"和"信念类型"这两个变量。」'
+  },
+  'question-drift': {
+    tag: 'Phase 2 · 持续监控',
+    tagColor: 'var(--purple-mid)',
+    title: '研究问题的漂移与演化',
+    what: '在阅读过程中，你的研究问题几乎必然会发生变化。这不是问题，而是这个过程本来的样子。关键是有意识地觉察和记录，而不是任由它无意识地漂移。',
+    how: '<ul><li>每隔一段时间（比如读完5–10篇文章后），用一两句话写下你当前的研究问题</li><li>将不同时间点的版本保留下来，观察它的演化轨迹</li><li>如果问题发生了重大转变，重新评估已有的文献清单是否还适用</li></ul>',
+    why: '文献综述和研究问题之间是双向关系：你读了什么文献，影响了你的研究问题；你的研究问题，又决定了下一步读什么文献。这个双向影响越清晰，你的综述就越有方向感。',
+    example: '起点：「人为什么相信自由意志？」阅读中途：「自由意志信念在不同文化中有什么差异？」后期：「自由意志信念是否是一个独立的心理构念，还是更大构念的一部分？」每一个问题都引向不同的文献范围。'
+  },
+  'historical': {
+    tag: 'Phase 3 · 整体梳理',
+    tagColor: 'var(--coral-mid)',
+    title: '历史性梳理：领域从哪里来',
+    what: '在积累了大量阅读之后，从历史角度整体梳理这个研究领域：它为什么出现，如何发展，现在在哪里。',
+    how: '<p>梳理以下几个核心问题：</p><ul><li>这个研究问题<strong>最初</strong>是在什么社会背景或学术争论下被提出的？</li><li>哪篇文章或哪个学者<strong>开创</strong>了这个研究传统？</li><li>领域经历了哪些重要的<strong>范式转变</strong>？</li><li>目前处于什么<strong>发展阶段</strong>？主要争议是什么？</li><li>涉及哪些学科边界和跨学科联系？</li></ul>',
+    why: '历史性理解不是为了"写历史"，而是为了能够将你的研究定位在一个有意义的坐标上。知道"这个领域已经走了多远"，才能说清楚"我的研究填补了什么空白"。',
+    example: '自由意志研究：从哲学讨论（决定论vs.自由意志）→ 心理学实验化（Libet实验，1983）→ 信念研究转向（Vohs & Schooler, 2008）→ 跨文化比较研究（2010s）→ 认知与神经机制整合（当前阶段）。'
+  },
+  'field-mapping': {
+    tag: 'Phase 3 · 整体梳理',
+    tagColor: 'var(--coral-mid)',
+    title: '领域地图：谁在做什么',
+    what: '系统梳理该领域的主要理论框架、核心研究者、研究流派，以及方法论上的共识与争议。',
+    how: '<ul><li><strong>理论框架</strong>：各主要理论的核心主张、适用范围、局限性、代表文献</li><li><strong>核心研究者</strong>：谁在持续发文？他们的研究取向和学术立场有何不同？是否有学术谱系（师承关系）？</li><li><strong>研究流派</strong>：有没有明显的"阵营"？分歧的核心是什么？</li><li><strong>方法论共识</strong>：该领域通常用什么研究设计？主要测量工具是什么？有没有方法论争议？</li></ul>',
+    why: '这一步的目的是建立一张"地图"，让你在写作时能清楚地知道每一项研究处于这张地图的哪个位置，以及你自己的研究将站在什么立场上。',
+    example: '例：在自由意志研究领域，Roy Baumeister（侧重社会行为后果）和 Eddy Nahmias（侧重现象学和认知）代表了不同的研究路径；他们的分歧涉及自由意志的定义本身。'
+  },
+  'synthesis-matrix': {
+    tag: 'Phase 3 · 工具补充',
+    tagColor: 'var(--coral-mid)',
+    title: '文献综合矩阵（Synthesis Matrix）',
+    what: '一种将文献横向比较的外化工具。把文献排为行，把分析维度排为列，系统填写后扫描各列，发现跨文献的结构性模式。',
+    how: '<p>常用列维度：</p><ul><li>理论框架（该研究基于哪个理论）</li><li>研究设计（实验 / 调查 / 纵向 / 元分析等）</li><li>样本特征（人数、来源、文化背景）</li><li>主要发现（核心结论）</li><li>局限性（作者承认的限制）</li><li>未来方向（作者建议的后续研究）</li></ul><p>建立矩阵后，<strong>扫描某一列</strong>往往能揭示逐篇阅读时看不到的横向模式。</p>',
+    why: '矩阵是逐篇笔记的补充，不是替代。逐篇笔记捕捉深度理解，矩阵捕捉跨文献的结构性规律。例如：发现80%的研究都使用大学生样本，这就是一个明显的方法论空白，可能成为你的研究贡献点。',
+    example: '用Excel或Notion表格建立矩阵。填完"研究设计"一列后发现：该领域几乎全部是横断面调查，缺少纵向研究——这直接提示了一个研究空白。'
+  },
+  'phase3-output': {
+    tag: 'Phase 3 · 阶段产出',
+    tagColor: 'var(--coral-mid)',
+    title: 'Phase 3 结束时你手上有什么',
+    what: '完成 Phase 3 后，你应当对这个领域有了系统性的整体认识，并能够开始考虑写作框架。',
+    how: '<ul><li>该领域的历史时间线和主要范式节点</li><li>主要理论框架的系统梳理（理论名称、核心主张、代表文献）</li><li>核心研究者列表及其研究取向</li><li>文献综合矩阵（揭示的横向模式和研究空白）</li><li>手绘或数字版的概念地图</li><li>研究问题的当前版本（经过多次调整后的版本）</li></ul>',
+    why: '进入 Phase 4 前，你需要对这个领域有足够清晰的整体认识，才能做出有意识的框架选择，而不是在写作中随意堆叠材料。',
+    example: '这个阶段结束的标志不是文献数量，而是你能够用自己的话，向别人清楚地解释"这个领域是什么，研究到了什么程度，主要争议在哪里"。'
+  },
+  'frame-choice': {
+    tag: 'Phase 4 · 最难的一步',
+    tagColor: 'var(--amber-mid)',
+    title: '有意识地选定写作框架',
+    what: '进入写作之前，必须明确选定一种组织逻辑，并清楚知道为什么选它。框架是你的综述的容器，它决定了读者如何理解你呈现的内容。',
+    how: '<p>四种主要框架：</p><ul><li><strong>主题式（Thematic）</strong>：围绕核心变量或概念组织，不论发表时间。心理学最常用，适合构建围绕特定变量的概念模型</li><li><strong>历史式（Chronological）</strong>：按时间段展示范式演变，适合想呈现领域历史发展的综述</li><li><strong>方法论式（Methodological）</strong>：按研究设计类型分组，适合领域内主要争议来自方法差异的情况</li><li><strong>理论式（Theoretical）</strong>：围绕竞争性理论框架组织，适合需要为特定理论立场辩护的论文</li></ul><p>框架可以混合，但混合时需要有意识地说明各部分的组织逻辑。</p>',
+    why: '不做框架选择，直接开始写，通常会写成"逐篇摘要的集合"或"按时间顺序列文章"。框架给了你一个问题：每一段、每一节，都必须能回答"这个内容在我的论证中起什么作用"。',
+    example: '研究"自由意志信念与道德判断"：选择主题式框架，设定三个主题——（1）信念的来源与测量；（2）信念对行为的影响；（3）文化和个体差异。每个主题下综合相关文献，而不是按发表时间列出。'
+  },
+  'synthesis-writing': {
+    tag: 'Phase 4 · 写作核心',
+    tagColor: 'var(--amber-mid)',
+    title: '综合，不是总结',
+    what: '文献综述写作中最常见的错误是把它写成"逐篇摘要的集合"。综合不是描述每篇文章说了什么，而是呈现研究之间的关系——共识、分歧、演进、相互证伪。',
+    how: '<p>对比两种写法：</p><p>❌ 总结式：「Smith (2018) 发现X。Jones (2020) 研究了Y，结论是Z。」</p><p>✓ 综合式：「早期研究提示X（Smith, 2018），但后续采用纵向设计的研究持续发现Z，表明早期结论可能受横断面设计的局限所影响（Jones, 2020）。」</p><ul><li>每段以<strong>主题句</strong>开头，说明这一段的核心论点（不是"本段讨论Smith的研究"）</li><li>段落中要出现多篇文献，而不是一段只讲一篇</li><li>明确标注：哪些结论是一致的，哪些是矛盾的，为什么矛盾</li></ul>',
+    why: '综合体现的是你对这个领域的主动理解，而不是搬运信息。当你被迫用自己的话解释两篇文章之间的关系，你才真正理解了这两篇文章各自的贡献和局限。',
+    example: '✓ 好的综合：「自由意志信念的可塑性已被多项实验证实（Vohs & Schooler, 2008; Baumeister et al., 2009），但这些实验几乎全部使用了短期操纵，能否推断到稳定的信念变化仍有争议（Nadelhoffer et al., 2020）。」'
+  },
+  'put-down-source': {
+    tag: 'Phase 4 · 写作原则',
+    tagColor: 'var(--amber-mid)',
+    title: '放下原文，用自己的话写',
+    what: '起草某个段落或章节时，先放下原始文献，完全用自己的语言来表达这个概念或关系。如果一个概念无法用自己的话说清楚，说明对它的理解还不够深。',
+    how: '<ul><li>写作前关闭 PDF，只看你自己的笔记</li><li>用自己的话写完一段，然后回头加引用</li><li>如果发现某个意思"不用原话说不清楚"，这是一个信号：你需要再去读一遍那篇文章，直到真正理解它</li></ul>',
+    why: '依赖原文语言来表达有两个问题：（1）容易构成不当引用（paraphrasing 过于接近原文）；（2）表明你的理解还停留在文字层面，没有真正消化。自己能说出来，才是真正的理解。',
+    example: '如果你发现自己在写作时总是把某段的某个词换一下就直接用——停下来，先问自己：这个概念在说什么？它在我的论证中起什么作用？能否用一个类比解释它？'
+  },
+  'research-gap': {
+    tag: 'Phase 4 · 最终指向',
+    tagColor: 'var(--amber-mid)',
+    title: '指出研究空白',
+    what: '文献综述的最终功能是指出研究空白——已有研究留下的、你的新研究将要填补的位置。这个空白不是主观声称，而是从综合性工作中自然浮现的。',
+    how: '<p>研究空白的常见来源：</p><ul><li>方法论上的系统性缺失（如绝大多数研究使用横断面设计，缺少纵向研究）</li><li>特定人群或文化背景的研究不足</li><li>理论上的未解争议（两个理论预测相互矛盾，尚无研究直接检验）</li><li>文献综合矩阵中发现的横向空白</li><li>已有综述明确提出的"未来研究方向"</li></ul>',
+    why: '研究空白是你的研究存在的理由。一篇好的文献综述，读完之后读者应该能清楚地看到：为什么这个研究是必要的，它填补的是哪个具体的空缺。',
+    example: '「现有研究主要考察了短期信念操纵对亲社会行为的影响，而对自然环境中长期信念变化与道德判断的关系，目前几乎没有实证数据（见 Nadelhoffer et al., 2020 的综述）。本研究通过纵向调查设计，直接检验……」'
+  },
+  'loop-read': {
+    tag: '核心循环',
+    tagColor: 'var(--purple-mid)',
+    title: '阅读这一环',
+    what: '阅读在整个循环中承担两个功能：获取信息，以及触发新的思考。',
+    how: '<ul><li>Phase 1–2：以精读为主，每篇都可能实质性地改变你的理解</li><li>Phase 3–4：转向选择性略读，只有高度相关的文献才值得精读</li><li>两种模式的切换是自然的，不是刻意安排的</li></ul>',
+    why: '阅读不是目的，而是建立理解的手段。读多少不重要，读出了什么才重要。',
+    example: '判断要不要精读一篇文章的快速方法：读完摘要和结论之后，如果你能说出"这篇文章和我的研究问题的关系是……"，才值得精读。'
+  },
+  'loop-find': {
+    tag: '核心循环',
+    tagColor: 'var(--purple-mid)',
+    title: '寻找新文献这一环',
+    what: '每次阅读之后，都会产生新的检索需求：看到一个陌生的概念，想找这个作者的其他文章，想追踪一项争议的来源……',
+    how: '<ul><li>建立一份动态的"待读清单"，随时添加</li><li>不要试图在某一时刻"找完所有文献"，搜索是持续进行的</li><li>待读清单按优先级排序，而不是按照找到的时间排序</li></ul>',
+    why: '文献网络是有机的，不是封闭的。每读一篇都会指向新的文献，重要的是学会判断"这条线索值不值得继续追"。',
+    example: '一篇文章提到了一个你没见过的理论框架，值得马上搜索这个框架的原始文献，而不是等到"整理阶段"再回来找。'
+  },
+  'loop-think': {
+    tag: '核心循环',
+    tagColor: 'var(--purple-mid)',
+    title: '思考这一环',
+    what: '阅读和搜索之间，需要留出真正思考的时间。这种思考不是"整理笔记"，而是问自己：我现在对这个问题的理解有什么变化？',
+    how: '<ul><li>定期（每读5–10篇后）用文字写下当前的理解状态</li><li>不需要完整、不需要正确，只需要诚实</li><li>在笔记中区分：这是文献说的，还是我自己的推论</li><li>不停地画图——概念之间的关系图、变量关系图、时间线</li></ul>',
+    why: '思考是将信息转化为理解的过程。不留出思考时间，读再多也只是积累信息，无法形成论点。',
+    example: '一个有效的思考触发问题：「如果有人问我"这个领域现在最重要的争议是什么"，我会怎么回答？」无法回答，说明理解还不够深。'
+  },
+  'loop-adjust': {
+    tag: '核心循环',
+    tagColor: 'var(--purple-mid)',
+    title: '调整研究问题这一环',
+    what: '研究问题应当随着阅读和思考不断演化。这种演化是健康的标志，说明你的理解在深化。',
+    how: '<ul><li>将不同时间点的研究问题版本保留下来，追踪演化轨迹</li><li>问题发生重大转变时，检查现有文献清单是否还适用</li><li>不要过早"锁定"研究问题——锁定太早会让你在阅读时忽略重要的转向信号</li></ul>',
+    why: '研究问题越精准，文献综述越有方向感。而精准的研究问题只能通过大量阅读和反复调整来实现，无法在一开始就做到。',
+    example: '很少有研究者的最终研究问题和最初设想的完全一致。允许问题演化，但要有意识地记录每一个版本。'
+  },
+  'pitfall-summary': {
+    tag: '常见陷阱',
+    tagColor: 'var(--coral-mid)',
+    title: '陷阱：逐篇总结',
+    what: '将文献综述写成逐篇摘要的集合，缺少研究之间的联系和论点。',
+    how: '<p>表现形式：</p><ul><li>每段只讨论一篇文章</li><li>段落结构：「XX研究了……发现……」「YY研究了……发现……」</li><li>读完整个综述，看不出作者的观点</li></ul><p>应对方式：每段以主题句开头，一段中综合多篇文献，明确呈现它们之间的关系。</p>',
+    why: '文献综述是一种论证，不是一种报告。它的核心功能是说服读者：你已经系统理解了这个领域，并且知道自己的研究填补了什么空缺。',
+    example: '检查方法：随机选取你写的一段，看看段落的第一句话是否是一个论点（而不是"XX研究了……"）。'
+  },
+  'pitfall-classic': {
+    tag: '常见陷阱',
+    tagColor: 'var(--coral-mid)',
+    title: '陷阱：遗漏经典文献',
+    what: '为了显得"与时俱进"，只引用近年文章，忽视了建立领域理论框架的奠基性研究。',
+    how: '<p>应对方式：</p><ul><li>主动寻找该领域的开创性文章（往往引用量极高）</li><li>综述文章的引言部分通常会点名最重要的经典文献</li><li>问导师或同行："这个领域最不能不读的是哪几篇？"</li></ul>',
+    why: '经典文献建立了领域的核心概念定义和理论框架。不引用它们，相当于建房子不打地基——后面的论证都会悬在空中。',
+    example: '例：讨论"自我调节"研究却没有引用 Baumeister 的"自我损耗"理论，讨论"内隐态度"却没有引用 Greenwald & Banaji (1995)。'
+  },
+  'pitfall-recent': {
+    tag: '常见陷阱',
+    tagColor: 'var(--coral-mid)',
+    title: '陷阱：遗漏近期进展',
+    what: '综述以经典文献为主，缺少对近5年内最新发展和争议的关注。',
+    how: '<p>应对方式：</p><ul><li>以近5年文献为重点，近3年的进一步加权</li><li>使用前向引用搜索（Forward snowballing）找到引用经典文献的最新研究</li><li>关注领域顶级期刊的近期发表情况</li></ul>',
+    why: '已有的争议可能已经解决，也可能已经演化成新的形态。只引经典而忽略新进展，会让综述显得与现实脱节。',
+    example: '判断方法：你的综述中，近5年的文献占多大比例？如果低于50%，需要检查是否遗漏了近期发展。（注：某些基础理论领域的时效性可能不同，需结合具体情况判断。）'
+  },
+  'pitfall-source': {
+    tag: '常见陷阱',
+    tagColor: 'var(--coral-mid)',
+    title: '陷阱：来源记录缺失',
+    what: '在笔记或写作草稿中记录了一个想法，但没有标注来源，导致写作阶段无法找到出处。',
+    how: '<p>应对方式：</p><ul><li>精读时，每一条摘录<strong>立即</strong>记录：作者、年份、页码</li><li>自己的推论和文献中的结论用不同颜色或标签区分</li><li>使用文献管理软件（Zotero、Mendeley）并养成一致的使用习惯</li></ul>',
+    why: '在写作阶段花时间重新搜索"这个想法来自哪里"，是巨大的效率损失。更危险的是，找不到来源可能导致在不知情的情况下将他人的想法当作自己的原创。',
+    example: '好习惯：每次在笔记中写下一个句子之前，先写"[作者, 年份, 页码]："。形成习惯之后，这个动作只需要几秒钟，但能节省写作阶段的大量时间。'
+  },
+  'pitfall-frame': {
+    tag: '常见陷阱',
+    tagColor: 'var(--coral-mid)',
+    title: '陷阱：框架缺失',
+    what: '进入写作阶段前没有确定组织逻辑，写成了按时间或发现文献的顺序堆叠的"流水账"。',
+    how: '<p>应对方式：</p><ul><li>在开始写作之前，明确回答："我用的是哪种组织框架？为什么？"</li><li>写完大纲，确认每个章节的功能（它在论证中起什么作用）</li><li>如果大纲写不出来，说明对领域的整体理解还不够清晰，需要回到 Phase 3</li></ul>',
+    why: '框架是你对这个领域的理解的外化。没有框架，读者无法跟随你的论证；有了框架，每一段话都有明确的位置和功能。',
+    example: '检查方法：你的综述能否用一句话概括结构？例如："本综述分三个主题：信念来源、行为影响、文化差异，每个主题先介绍共识，再呈现争议，最后指出空白。"能说出这句话，就说明框架是清晰的。'
+  },
+  'pitfall-language': {
+    tag: '常见陷阱',
+    tagColor: 'var(--coral-mid)',
+    title: '陷阱：依赖原文语言',
+    what: '写作时高度依赖原始文献的措辞，将"换几个词的翻译"当作理解的表现。',
+    how: '<p>应对方式：</p><ul><li>写某个段落前，关闭所有 PDF，只看自己的笔记</li><li>完成初稿后，再回去核对和补充引用</li><li>如果某个意思"不用原话说不清楚"，这是需要再读一遍的信号，而不是引用的理由</li></ul>',
+    why: '依赖原文语言有两层问题：（1）可能构成学术不诚信；（2）更根本的是，说明理解还停留在文字层面，没有真正内化。真正理解一个概念，应该能用不同的语言、不同的例子解释它。',
+    example: '测试：把你写的某段话给一个不熟悉这个领域的朋友看，如果他们能大概理解你在说什么，说明你的表达足够清晰；如果他们完全不知所云，说明你可能还在用术语掩盖理解的不足。'
+  }
+};
+
+function openModal(key) {
+  const d = DATA[key];
+  if (!d) return;
+  document.getElementById('modal-tag').textContent = d.tag;
+  document.getElementById('modal-tag').style.color = d.tagColor;
+  document.getElementById('modal-title').textContent = d.title;
+
+  let body = '';
+  if (d.what) {
+    body += `<div class="modal-section">
+      <div class="modal-section-title">是什么</div>
+      <div class="modal-section-content">${d.what}</div>
+    </div>`;
+  }
+  if (d.how) {
+    body += `<div class="modal-section">
+      <div class="modal-section-title">怎么做</div>
+      <div class="modal-section-content">${d.how}</div>
+    </div>`;
+  }
+  if (d.why) {
+    body += `<div class="modal-section">
+      <div class="modal-section-title">为什么重要</div>
+      <div class="modal-section-content">${d.why}</div>
+    </div>`;
+  }
+  if (d.example) {
+    body += `<div class="modal-section">
+      <div class="example-box">
+        <div class="ex-label">案例 / 示例</div>
+        <div class="ex-content">${d.example}</div>
+      </div>
+    </div>`;
+  }
+
+  document.getElementById('modal-body').innerHTML = body;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modal')) closeModal();
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModal();
+});
+</script>
+
+
+</body></html>
